@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100d">
+<meta name="description" content="La carta del bar Puerta Nueva.">
+<title>Puerta Nueva · Bar</title>
+<style>
+:root{color-scheme:dark;--gold:#e4bd7d;--cream:#fff0d6;--line:#ac7c483f}
+*{box-sizing:border-box}
+body{margin:0;background:#14100d;color:var(--cream);font-family:Georgia,serif}
+.scene{min-height:100svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;padding:38px 20px;background:radial-gradient(ellipse at 50% 39%,#242321 0%,#1a1918 42%,#0d0e0e 83%)}
+.frame{position:absolute;inset:clamp(12px,3vw,38px);border:1px solid var(--line);pointer-events:none}
+.corner{position:absolute;width:25px;height:25px;border:1px solid #d6aa69}
+.corner:nth-child(1){top:-1px;left:-1px;border-width:1px 0 0 1px}
+.corner:nth-child(2){top:-1px;right:-1px;border-width:1px 1px 0 0}
+.corner:nth-child(3){bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.corner:nth-child(4){bottom:-1px;left:-1px;border-width:0 0 1px 1px}
+.panel{text-align:center;width:min(100%,560px);position:relative;padding:28px 0 34px}
+.logo{position:relative;width:min(100%,500px,64svh);margin:0 auto}
+.logo img{display:block;width:100%;height:auto;mix-blend-mode:screen}
+.actions{margin-top:8px}
+button{color:var(--cream);border:1px solid #c7995d;background:#2d1f15;padding:15px 34px;min-height:54px;font:600 .88rem/1 system-ui;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+button:hover{background:#e4bd7d;color:#18110c}
+button:focus-visible{outline:2px solid #fff0d6;outline-offset:5px}
+dialog{background:#241810;color:var(--cream);border:1px solid #bc9159;padding:30px;width:min(90%,420px)}
+dialog::backdrop{background:#090604bd}
+dialog h2{margin:0;font-size:2rem;font-weight:400}
+dialog p{line-height:1.55;margin-bottom:24px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.languages{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:12px}
+.languages button{min-height:44px;padding:8px 10px;background:transparent;border:1px solid transparent;color:#e5c595;letter-spacing:0;text-transform:none;font-weight:500}
+.languages button:hover,.languages button[aria-pressed="true"]{border-color:#b48753;background:#422b1c;color:var(--cream)}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90svh;overscroll-behavior:contain}
+.menu-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,5vw,36px);background:#241810;border-bottom:1px solid #80603d}
+.menu-header button{min-height:44px;padding:10px 13px;letter-spacing:.04em}
+.menu-content{padding:0 clamp(16px,5vw,36px) 25px}
+.category{margin:28px 0}
+.category h3{margin:0;color:var(--gold);font-size:clamp(1.45rem,5vw,2rem);font-weight:400}
+.category ul{padding:0;margin:6px 0;list-style:none}
+.category li{border-bottom:1px solid #ac7c485c;padding:12px 0}
+.dish-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:1.04rem;line-height:1.4}
+.price{flex:none;color:#f2cc92;font-size:.88rem;font-family:system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
+.category li p,.menu-footer p{margin:5px 0 0;color:#e5cfae;line-height:1.5}
+.extra-menus{display:flex;flex-wrap:wrap;gap:8px 16px;margin:17px 0}
+.extra-menus a{color:var(--gold);text-underline-offset:3px}
+.menu-footer address{line-height:1.5}
+
+.menu-header{display:block;padding-bottom:10px}
+.menu-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.category-nav{display:flex;gap:7px;overflow-x:auto;padding:10px 4px 5px;margin-inline:-4px;scrollbar-width:thin;scrollbar-color:#826344 transparent}
+.category-nav[hidden]{display:none}
+.category-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #8e6e45;border-radius:4px;color:var(--cream);background:#35251a;text-decoration:none;font:600 .88rem/1.2 system-ui}
+.category-nav a:hover,.category-nav a:focus-visible{background:var(--gold);color:#18110c}
+.category-nav a:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.category h3{font-size:clamp(1.75rem,5vw,2.4rem)}
+.category h4{margin:0;color:#fff4df;font-size:clamp(1.14rem,3.8vw,1.42rem);line-height:1.26;font-weight:600;overflow-wrap:anywhere}
+.category li{padding:14px 0}
+.category li p{font:400 .94rem/1.55 system-ui;color:#d4bea3}
+.category-caption{margin:5px 0 9px;color:#d4bea3;font:400 .94rem/1.55 system-ui}
+
+.atmosphere {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+.light-rays {
+  position:absolute;
+  inset:-25% -35%;
+  background:conic-gradient(from 147deg at 52% 5%,transparent 0deg,#ffcc8330 7deg,transparent 11deg,#e9a95320 18deg,transparent 23deg);
+  filter:blur(16px);
+  opacity:0;
+  animation:rays 11s ease-in-out infinite;
+}
+.logo-glint {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  mask:url("logo-puerta-nueva.png") center / contain no-repeat;
+  mask-mode:luminance;
+  mix-blend-mode:screen;
+  background:linear-gradient(108deg,transparent 31%,#f6bb6030 44%,#fff0c2ae 50%,#dfac5833 56%,transparent 69%) 140% center / 230% 100% no-repeat;
+  animation:glint 11s ease-in-out infinite;
+}
+.smoke {
+  position:absolute;
+  bottom:-13%;
+  width:min(55vw,570px);
+  height:68%;
+  color:#b3aaa4;
+  background:
+    radial-gradient(ellipse at 27% 65%,#ada19933,transparent 49%),
+    radial-gradient(ellipse at 53% 55%,#a68b7132,transparent 60%),
+    radial-gradient(ellipse at 59% 29%,#b4a49620,transparent 55%);
+  filter:blur(26px);
+  opacity:.3;
+  animation:smoke-drift 23s ease-in-out infinite alternate;
+}
+.smoke-left{left:-15%}
+.smoke-right{right:-15%;animation-delay:-11s}
+.ember {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#ffd285;
+  box-shadow:0 0 7px 2px #e6a65176;
+  opacity:0;
+  animation:ember-rise var(--duration) linear var(--delay) infinite;
+}
+@keyframes rays {
+  0%,68%,100%{opacity:0}
+  18%,45%{opacity:.65}
+  0%,15%{transform:translateX(-22%)}
+  64%,100%{transform:translateX(19%)}
+}
+@keyframes glint {
+  0%,9%{background-position:140% center}
+  58%,100%{background-position:-40% center}
+}
+@keyframes smoke-drift {
+  from{transform:translate(-5%,12%) rotate(-12deg) scale(.9);opacity:.2}
+  to{transform:translate(12%,-31%) rotate(9deg) scale(1.17);opacity:.56}
+}
+@keyframes ember-rise {
+  0%{transform:translate(0,20px);opacity:0}
+  35%{opacity:.55}
+  75%{opacity:.22}
+  100%{transform:translate(26px,-150px);opacity:0}
+}
+@media (prefers-reduced-motion:reduce) {
+  .light-rays,.logo-glint,.ember{display:none}
+}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="frame" aria-hidden="true"><i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i></div>
+  <div class="atmosphere" aria-hidden="true">
+    <i class="light-rays"></i>
+    <i class="smoke smoke-left"></i>
+    <i class="smoke smoke-right"></i>
+    <i class="ember" style="--x:13%;--y:76%;--duration:13s;--delay:-4s"></i>
+    <i class="ember" style="--x:23%;--y:69%;--duration:16s;--delay:-8s"></i>
+    <i class="ember" style="--x:78%;--y:76%;--duration:15s;--delay:-5s"></i>
+    <i class="ember" style="--x:87%;--y:60%;--duration:18s;--delay:-10s"></i>
+    <i class="ember" style="--x:8%;--y:48%;--duration:17s;--delay:-6s"></i>
+    <i class="ember" style="--x:94%;--y:84%;--duration:16s;--delay:-13s"></i>
+  </div>
+  <div class="panel">
+    <h1 class="logo">
+      <img src="logo-puerta-nueva.png" width="1254" height="1254" alt="Puerta Nueva Gastro Bar" fetchpriority="high">
+      <span class="logo-glint" aria-hidden="true"></span>
+    </h1>
+    <div class="actions"><button id="open-menu" type="button" aria-haspopup="dialog">Ver carta</button>
+      <div class="languages" role="group" aria-label="Idioma">
+        <button type="button" lang="es" data-lang="es" aria-pressed="true">Español</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" lang="fr" data-lang="fr" aria-pressed="false">Français</button>
+      </div>
+    </div>
+  </div>
+</main>
+<dialog id="menu" aria-labelledby="menu-title">
+  <header class="menu-header">
+    <div class="menu-heading">
+    <h2 id="menu-title">Carta</h2>
+    <form method="dialog"><button id="close-menu" autofocus>Cerrar</button></form>
+    </div>
+    <nav class="category-nav" data-category-nav="es" aria-label="Categorías de la carta"><a href="#es-starters">Entrantes</a><a href="#es-pasta">Pasta</a><a href="#es-burgers">Hamburguesas</a><a href="#es-meat">Carnes</a><a href="#es-fish">Pescados</a><a href="#es-kids">Infantil</a><a href="#es-pizzas">Pizzas</a></nav>
+    <nav class="category-nav" data-category-nav="en" aria-label="Menu categories" hidden><a href="#en-starters">Starters</a><a href="#en-pasta">Pasta</a><a href="#en-burgers">Burgers</a><a href="#en-meat">Meat</a><a href="#en-fish">Fish</a><a href="#en-kids">Kids</a><a href="#en-pizzas">Pizza</a></nav>
+    <nav class="category-nav" data-category-nav="fr" aria-label="Catégories de la carte" hidden><a href="#fr-starters">Entrées</a><a href="#fr-pasta">Pâtes</a><a href="#fr-burgers">Burgers</a><a href="#fr-meat">Viandes</a><a href="#fr-fish">Poissons</a><a href="#fr-kids">Enfants</a><a href="#fr-pizzas">Pizzas</a></nav>
+  </header>
+  <div class="menu-content">
+<div class="menu-language" data-menu="es" lang="es">
+<section id="es-starters" class="category"><h3 tabindex="-1">Entrantes</h3><ul>
+<li><div class="dish-line"><h4>Pita Gyros</h4><span class="price">13,80 €</span></div></li>
+<li><div class="dish-line"><h4>Alcachofas confitada con crujiente ibérico, salpicado de champiñones, salpicado de foie de pato y huevo de corral</h4><span class="price">16,80 €</span></div></li>
+<li><div class="dish-line"><h4>Pirámide de Berenjenas en tempura</h4><span class="price">10,20 €</span></div><p>Con Hummus cítrico y miel de caña</p></li>
+<li><div class="dish-line"><h4>Pan Baos de cochinita &quot;pibil&quot;</h4><span class="price">12,90 € / 4 uds.</span></div><p>Con cebolla encurtida</p></li>
+<li><div class="dish-line"><h4>Pan Baos de gambas al pilpil</h4><span class="price">12,90 € / 4 uds.</span></div><p>Y brotes tiernos con mayokimchy</p></li>
+<li><div class="dish-line"><h4>Croquetas de Jamón Ibérico</h4><span class="price">9,80 € / 4 uds.</span></div></li>
+<li><div class="dish-line"><h4>Croquetas de Rabo de Toro</h4><span class="price">9,80 € / 4 uds.</span></div></li>
+<li><div class="dish-line"><h4>Croquetas de Cigala</h4><span class="price">9,80 € / 4 uds.</span></div></li>
+<li><div class="dish-line"><h4>Croquetas de Gambas</h4><span class="price">9,80 € / 4 uds.</span></div></li>
+<li><div class="dish-line"><h4>Croquetas de Setas</h4><span class="price">9,80 € / 4 uds.</span></div></li>
+<li><div class="dish-line"><h4>Gambas al Pil-Pil</h4><span class="price">19 €</span></div></li>
+<li><div class="dish-line"><h4>Gambones a la Plancha</h4><span class="price">23,00 €</span></div></li>
+<li><div class="dish-line"><h4>Almejas al Ajillo</h4><span class="price">26,90 €</span></div></li>
+<li><div class="dish-line"><h4>Mejillones a la Belga (vapor)</h4><span class="price">18,60 €</span></div></li>
+<li><div class="dish-line"><h4>Plato de jamón serrano</h4><span class="price">16,00 €</span></div></li>
+<li><div class="dish-line"><h4>Plato de jamón serrano y queso</h4><span class="price">21,00 €</span></div></li>
+<li><div class="dish-line"><h4>Ensalada Burrata</h4><span class="price">14,50 €</span></div><p>salsa de tomate, rúcula, tomate seco, alcaparras, helado de vainilla, burrata, tierra de aceitunas</p></li>
+<li><div class="dish-line"><h4>Ensalada de Queso de Cabra</h4><span class="price">15,60 €</span></div><p>Tomate, manzana, frutos secos, bacón, cebolla crujiente, tierra de aceitunas negras y salsa de mostaza y miel</p></li>
+<li><div class="dish-line"><h4>Ensalada César</h4><span class="price">15,90 €</span></div><p>Mezclum, tortita de trigo, pollo empanado, queso parmesano, crujiente de cebolla, picatostes, tomatitos secos, salsa césar</p></li>
+<li><div class="dish-line"><h4>Ensalada Mediterránea</h4><span class="price">12,60 €</span></div><p>Mezclum, cebolla, zanahoria, maíz, tomate, atún, huevo cocido, espárragos y aceitunas negras</p></li>
+<li><div class="dish-line"><h4>Ensalada Caprese Exótica</h4><span class="price">14,50 €</span></div><p>tomate, aguacate, mozzarella de búfala, alcaparras, aceitunas negras, salsa de pesto, aceite balsámico</p></li>
+<li><div class="dish-line"><h4>Tataki de Atún rojo Balfego</h4><span class="price">18,90 €</span></div><p>Sandía, jengibre, caramelo de soja y Martini rojo</p></li>
+<li><div class="dish-line"><h4>Tartar de Salmón</h4><span class="price">18,00 €</span></div><p>Cebolla rosa, mango, salsa Martini caramelo de soja</p></li>
+<li><div class="dish-line"><h4>Tartar de Atún rojo Balfego</h4><span class="price">18,00 €</span></div><p>Dados de tomate, atún marinado con soja y jengibre, guacamole</p></li>
+<li><div class="dish-line"><h4>Ensaladilla de Pulpo y Gambas</h4><span class="price">14,60 €</span></div></li>
+<li><div class="dish-line"><h4>Zamburiñas Gallegas a la parrilla</h4><span class="price">14,90 €</span></div><p>Con salpicon Asiatico (6 uds)</p></li>
+<li><div class="dish-line"><h4>Antipasto Mediterráneo</h4><span class="price">28,00 €</span></div><p>Ricotta con pesto, burrata con aceite de trufa, rúcula, mortadela con pistacho, jamón serrano, jamón cocido, salami picante, queso pecorino y aceitunas negras</p></li>
+</ul></section>
+<section id="es-pasta" class="category"><h3 tabindex="-1">Pasta</h3><ul>
+<li><div class="dish-line"><h4>Lasaña gratinada</h4><span class="price">16,40 €</span></div><p>Con parmesano y pecorino</p></li>
+<li><div class="dish-line"><h4>Fagottini di Pera</h4><span class="price">16,90 €</span></div><p>Pasta fresca rellena de gorgonzola y pera. En salsa de queso y albahaca</p></li>
+<li><div class="dish-line"><h4>Panzerotti de ricota y espinacas</h4><span class="price">16,90 €</span></div><p>Pasta fresca rellena de ricota y espinacas</p></li>
+<li><div class="dish-line"><h4>Panzerotti al Porcini</h4><span class="price">16,90 €</span></div><p>Pasta fresca rellena de setas, salsa de champiñones</p></li>
+<li><div class="dish-line"><h4>Espaguetis Carbonara</h4><span class="price">16,80 €</span></div></li>
+<li><div class="dish-line"><h4>Espaguetis Nero di sepia</h4><span class="price">17,20 €</span></div><p>Con gambones, tomates semi seco y crema de marisco</p></li>
+<li><div class="dish-line"><h4>Espaguetis boloñesa</h4><span class="price">15,60 €</span></div></li>
+</ul></section>
+<section id="es-burgers" class="category"><h3 tabindex="-1">Hamburguesas</h3><ul><li><div class="dish-line"><h4>Burger Puerta Nueva</h4><span class="price">15,90 €</span></div><p>Hamburguesal con bacon ahumado, queso cheddar fundido, cebolla crujiente, tomate raff, brotes tiernos, salsa secreta y patatas</p></li>
+<li><div class="dish-line"><h4>Burger Cabra Loca</h4><span class="price">15,90 €</span></div><p>burger, rúcula, queso de cabra, cebolla caramelizada, salsa mostaza y miel y patatas fritas</p></li>
+<li><div class="dish-line"><h4>Cheeseburger Deluxe</h4><span class="price">15,20 €</span></div><p>Hamburguesa, lechuga, cebolla morada, pepinillo, mayonesa, ketchup, queso cheddar fundido y patatas fritas</p></li>
+<li><div class="dish-line"><h4>Burger &quot;pollo crunchy&quot;</h4><span class="price">15,20 €</span></div><p>Brotes tiernos, tomate, cebolla roja, huevo campero, bacon crispy, salsa ranchera y queso cheddar</p></li></ul></section>
+<section id="es-meat" class="category"><h3 tabindex="-1">Carnes</h3><ul><li><div class="dish-line"><h4>Pluma Ibérica (250 gr.)</h4><span class="price">17,50 €</span></div><p>Pluma a la brasa con guarnición</p></li>
+<li><div class="dish-line"><h4>Lagartitos de cerdo a la brasa (250gr.)</h4><span class="price">17,50 €</span></div><p>A la brasa con guarnición</p></li>
+<li><div class="dish-line"><h4>Chuletas de Cordero (6 uds )</h4><span class="price">23,00 €</span></div><p>A la brasa con guarnición</p></li>
+<li><div class="dish-line"><h4>Entrecot (350gr)</h4><span class="price">25,90 €</span></div><p>A la brasa con guarnición</p></li>
+<li><div class="dish-line"><h4>Solomillo de Ternera (250gr.)</h4><span class="price">27,60 €</span></div><p>A la brasa con guarnición</p></li>
+<li><div class="dish-line"><h4>Chuletón (1kg)</h4><span class="price">60,00 €</span></div><p>A la brasa con guarnición</p></li>
+<li><div class="dish-line"><h4>Secreto iberico</h4><span class="price">21,00 €</span></div><p>Con salsa mostaza miel</p></li>
+<li><div class="dish-line"><h4>Entrecot a la Fiorentina</h4><span class="price">25,00 €</span></div><p>(Rúcula, tomate cherry y parmesano)</p></li></ul></section>
+<section id="es-fish" class="category"><h3 tabindex="-1">Pescados</h3><ul>
+<li><div class="dish-line"><h4>Pata de Pulpo cocido</h4><span class="price">18,00 € · 215 g</span></div><p>Con parmentier de patatas trufado</p></li>
+<li><div class="dish-line"><h4>Calamar Nacional de Bahía en fritura</h4><span class="price">18,60 € · 300 g</span></div></li>
+<li><div class="dish-line"><h4>Bacalao</h4><span class="price">18,00 €</span></div><p>En salsa de fruti mare</p></li>
+<li><div class="dish-line"><h4>Lubina Mediterránea</h4><span class="price">19,50 €</span></div></li>
+<li><div class="dish-line"><h4>Magret de Pato</h4><span class="price">24,50 €</span></div><p>Con salsa de frutos rojo</p></li>
+<li><div class="dish-line"><h4>Salmón</h4><span class="price">19,00 €</span></div><p>En salsa Cava</p></li>
+<li><div class="dish-line"><h4>Dorada a la mediterránea (500gr)</h4><span class="price">25,00 €</span></div></li>
+</ul></section>
+<section id="es-kids" class="category"><h3 tabindex="-1">Para los más pequeños</h3><ul>
+<li><div class="dish-line"><h4>Espaguetis boloñesa</h4><span class="price">9,00 €</span></div></li>
+<li><div class="dish-line"><h4>Espaguetis carbonara</h4><span class="price">9,00 €</span></div></li>
+<li><div class="dish-line"><h4>Huevos fritos</h4><span class="price">8,50 €</span></div><p>Con patatas fritas</p></li>
+<li><div class="dish-line"><h4>Pollo empanado</h4><span class="price">9,00 €</span></div><p>Con patatas fritas</p></li>
+</ul></section>
+<section id="es-pizzas" class="category"><h3 tabindex="-1">Pizzas</h3><p class="category-caption">Al horno de leña</p><ul>
+<li><div class="dish-line"><h4>Margherita</h4><span class="price">9,90 €</span></div><p>Salsa de tomate y mozzarella</p></li>
+<li><div class="dish-line"><h4>4 Quesos</h4><span class="price">14,50 €</span></div><p>Salsa de tomate, parmesano, gorgonzola, mozzarella y cheddar</p></li>
+<li><div class="dish-line"><h4>4 Stagioni</h4><span class="price">14,90 €</span></div><p>Salsa de tomate, mozzarella, aceitunas negras, jamón, alcachofas y champiñones</p></li>
+<li><div class="dish-line"><h4>Prosciutto</h4><span class="price">11,90 €</span></div><p>Salsa de tomate, mozzarella y jamón cocido</p></li>
+<li><div class="dish-line"><h4>Hawaiana</h4><span class="price">14,50 €</span></div><p>Salsa de tomate, mozzarella, jamón cocido y piña</p></li>
+<li><div class="dish-line"><h4>Vegetariana</h4><span class="price">13,50 €</span></div><p>Salsa de tomate, mozzarella, calabacín, pimiento, berenjena, cebolla y champiñones</p></li>
+<li><div class="dish-line"><h4>Tonno e Cipolla</h4><span class="price">14,40 €</span></div><p>Salsa de tomate, mozzarella, atún y cebolla roja</p></li>
+<li><div class="dish-line"><h4>Frutti di Mare</h4><span class="price">17,50 €</span></div><p>Salsa de tomate, gambas, mejillones, pulpo, calamares, almejas, perejil, ajo y aceite de oliva virgen extra</p></li>
+<li><div class="dish-line"><h4>Vitoria</h4><span class="price">16,60 €</span></div><p>Salsa de tomate, mozzarella, tomates cherry, rúcula, jamón serrano y queso de búfala</p></li>
+<li><div class="dish-line"><h4>Puerta Nueva</h4><span class="price">19,00 €</span></div><p>Salsa de tomate, mozzarella, bacon, pato y foie</p></li>
+<li><div class="dish-line"><h4>BBQ</h4><span class="price">15,50 €</span></div><p>Salsa de tomate, mozzarella, carne picada, bacon y salsa barbacoa</p></li>
+<li><div class="dish-line"><h4>Diavola</h4><span class="price">13,80 €</span></div><p>Salsa de tomate, mozzarella y salami picante</p></li>
+<li><div class="dish-line"><h4>Campagnola</h4><span class="price">14,00 €</span></div><p>Salsa de tomate, mozzarella, longaniza, panceta, gorgonzola, champiñones y trufa</p></li>
+<li><div class="dish-line"><h4>Parmigiana</h4><span class="price">12,90 €</span></div><p>Salsa de tomate, mozzarella, berenjena rebozada, jamón cocido y parmesano</p></li>
+<li><div class="dish-line"><h4>Carbonara</h4><span class="price">12,90 €</span></div><p>Salsa blanca, mozzarella, huevo, nata, pecorino y bacon</p></li>
+<li><div class="dish-line"><h4>Calabrese</h4><span class="price">14,50 €</span></div><p>Salsa de tomate, mozzarella, cebolla, pimiento, salami picante y aceitunas negras</p></li>
+<li><div class="dish-line"><h4>Saltimbocca</h4><span class="price">13,90 €</span></div><p>Salsa de tomate, mozzarella, jamón cocido y jamón de Parma o bacon</p></li>
+<li><div class="dish-line"><h4>Puttanesca</h4><span class="price">13,90 €</span></div><p>Salsa de tomate, mozzarella, anchoas, alcaparras y aceitunas negras</p></li>
+<li><div class="dish-line"><h4>Pistachio</h4><span class="price">15,90 €</span></div><p>Mozzarella, pesto de pistacho, mortadela de pistacho, burrata y albahaca</p></li>
+</ul></section>
+<footer class="menu-footer">
+<p>Pan extra 1,50 €</p>
+<p>IVA incluido en los precios.</p>
+<p>Para información sobre alérgenos, consulta nuestra carta de alérgenos.</p>
+<div class="extra-menus">
+<a href="https://postres.puertanueva.net" target="_blank" rel="noopener">Postres</a>
+<a href="https://vinos.puertanueva.net" target="_blank" rel="noopener">Vinos</a>
+<a href="https://cervezas.puertanueva.net" target="_blank" rel="noopener">Cervezas</a>
+<a href="https://cafe.puertanueva.net" target="_blank" rel="noopener">Cafetería</a>
+<a href="https://copas.puertanueva.net" target="_blank" rel="noopener">Copas</a>
+<a href="https://menu.diario.puertanueva.net" target="_blank" rel="noopener">Menú diario</a>
+</div><address>Avda. Puerta del Litoral Andaluz, n.º 1<br>04640 Pulpí (San Juan de los Terreros)</address></footer>
+</div>
+<div class="menu-language" data-menu="en" lang="en" hidden>
+<section id="en-starters" class="category"><h3 tabindex="-1">Starters</h3><ul>
+<li><div class="dish-line"><h4>Gyros pita</h4><span class="price">13.80 €</span></div></li>
+<li><div class="dish-line"><h4>Confit artichokes</h4><span class="price">16.80 €</span></div><p>With crispy Iberian pork, mushrooms, duck foie gras and a free-range egg</p></li>
+<li><div class="dish-line"><h4>Eggplant tempura pyramid</h4><span class="price">10.20 €</span></div><p>With citrus hummus and cane syrup</p></li>
+<li><div class="dish-line"><h4>Cochinita pibil bao buns</h4><span class="price">12.90 € / 4 pcs</span></div><p>With pickled onion</p></li>
+<li><div class="dish-line"><h4>Pil-pil prawn bao buns</h4><span class="price">12.90 € / 4 pcs</span></div><p>With baby greens and kimchi mayo</p></li>
+<li><div class="dish-line"><h4>Iberian ham croquettes</h4><span class="price">9.80 € / 4 pcs</span></div></li>
+<li><div class="dish-line"><h4>Oxtail croquettes</h4><span class="price">9.80 € / 4 pcs</span></div></li>
+<li><div class="dish-line"><h4>Langoustine croquettes</h4><span class="price">9.80 € / 4 pcs</span></div></li>
+<li><div class="dish-line"><h4>Prawn croquettes</h4><span class="price">9.80 € / 4 pcs</span></div></li>
+<li><div class="dish-line"><h4>Mushroom croquettes</h4><span class="price">9.80 € / 4 pcs</span></div></li>
+<li><div class="dish-line"><h4>Pil-pil prawns</h4><span class="price">19 €</span></div></li>
+<li><div class="dish-line"><h4>Griddled king prawns</h4><span class="price">23.00 €</span></div></li>
+<li><div class="dish-line"><h4>Garlic clams</h4><span class="price">26.90 €</span></div></li>
+<li><div class="dish-line"><h4>Belgian-style steamed mussels</h4><span class="price">18.60 €</span></div></li>
+<li><div class="dish-line"><h4>Serrano ham platter</h4><span class="price">16.00 €</span></div></li>
+<li><div class="dish-line"><h4>Serrano ham and cheese platter</h4><span class="price">21.00 €</span></div></li>
+<li><div class="dish-line"><h4>Burrata salad</h4><span class="price">14.50 €</span></div><p>Tomato sauce, arugula, sun-dried tomato, capers, vanilla ice cream, burrata and olive crumble</p></li>
+<li><div class="dish-line"><h4>Goat cheese salad</h4><span class="price">15.60 €</span></div><p>With tomato, apple, nuts, bacon, crispy onion, black olive crumble and honey mustard dressing</p></li>
+<li><div class="dish-line"><h4>Caesar salad</h4><span class="price">15.90 €</span></div><p>Mixed greens, wheat tortilla, breaded chicken, Parmesan, crispy onion, croutons, sun-dried tomatoes and Caesar dressing</p></li>
+<li><div class="dish-line"><h4>Mediterranean salad</h4><span class="price">12.60 €</span></div><p>Mixed greens, onion, carrot, corn, tomato, tuna, hard-boiled egg, asparagus and black olives</p></li>
+<li><div class="dish-line"><h4>Exotic Caprese salad</h4><span class="price">14.50 €</span></div><p>Tomato, avocado, buffalo mozzarella, capers, black olives, pesto and balsamic oil</p></li>
+<li><div class="dish-line"><h4>Balfegó bluefin tuna tataki</h4><span class="price">18.90 €</span></div><p>With watermelon, ginger, soy caramel and red Martini</p></li>
+<li><div class="dish-line"><h4>Salmon tartare</h4><span class="price">18.00 €</span></div><p>With pink onion, mango, Martini sauce and soy caramel</p></li>
+<li><div class="dish-line"><h4>Balfegó bluefin tuna tartare</h4><span class="price">18.00 €</span></div><p>Diced tomato, tuna marinated in soy and ginger, and guacamole</p></li>
+<li><div class="dish-line"><h4>Octopus and prawn salad</h4><span class="price">14.60 €</span></div></li>
+<li><div class="dish-line"><h4>Grilled Galician scallops</h4><span class="price">14.90 €</span></div><p>With Asian-style salpicón (6 pieces)</p></li>
+<li><div class="dish-line"><h4>Mediterranean antipasto</h4><span class="price">28.00 €</span></div><p>Ricotta with pesto, burrata with truffle oil, arugula, pistachio mortadella, Serrano ham, cooked ham, spicy salami, pecorino and black olives</p></li>
+</ul></section>
+<section id="en-pasta" class="category"><h3 tabindex="-1">Pasta</h3><ul>
+<li><div class="dish-line"><h4>Lasagna gratin</h4><span class="price">16.40 €</span></div><p>With Parmesan and pecorino</p></li>
+<li><div class="dish-line"><h4>Pear fagottini</h4><span class="price">16.90 €</span></div><p>Fresh pasta filled with Gorgonzola and pear, served with cheese and basil sauce</p></li>
+<li><div class="dish-line"><h4>Ricotta and spinach panzerotti</h4><span class="price">16.90 €</span></div><p>Fresh pasta filled with ricotta and spinach</p></li>
+<li><div class="dish-line"><h4>Porcini panzerotti</h4><span class="price">16.90 €</span></div><p>Fresh mushroom-filled pasta with mushroom sauce</p></li>
+<li><div class="dish-line"><h4>Spaghetti carbonara</h4><span class="price">16.80 €</span></div></li>
+<li><div class="dish-line"><h4>Squid ink spaghetti</h4><span class="price">17.20 €</span></div><p>With king prawns, semi-dried tomatoes and seafood cream sauce</p></li>
+<li><div class="dish-line"><h4>Spaghetti Bolognese</h4><span class="price">15.60 €</span></div></li>
+</ul></section>
+<section id="en-burgers" class="category"><h3 tabindex="-1">Burgers</h3><ul><li><div class="dish-line"><h4>Puerta Nueva burger</h4><span class="price">15.90 €</span></div><p>Burger with smoked bacon, melted cheddar, crispy onion, Raf tomato, baby greens, secret sauce and potatoes</p></li>
+<li><div class="dish-line"><h4>Cabra Loca burger</h4><span class="price">15.90 €</span></div><p>Burger with arugula, goat cheese, caramelized onion, honey mustard sauce and fries</p></li>
+<li><div class="dish-line"><h4>Deluxe cheeseburger</h4><span class="price">15.20 €</span></div><p>Burger with lettuce, red onion, pickle, mayonnaise, ketchup, melted cheddar and fries</p></li>
+<li><div class="dish-line"><h4>Crispy chicken burger</h4><span class="price">15.20 €</span></div><p>Baby greens, tomato, red onion, free-range egg, crispy bacon, ranch sauce and cheddar</p></li></ul></section>
+<section id="en-meat" class="category"><h3 tabindex="-1">Meat</h3><ul><li><div class="dish-line"><h4>Iberian pork pluma (250 g)</h4><span class="price">17.50 €</span></div><p>Grilled with a side</p></li>
+<li><div class="dish-line"><h4>Grilled pork strips (250 g)</h4><span class="price">17.50 €</span></div><p>Grilled with a side</p></li>
+<li><div class="dish-line"><h4>Lamb chops (6 pieces)</h4><span class="price">23.00 €</span></div><p>Grilled with a side</p></li>
+<li><div class="dish-line"><h4>Ribeye steak (350 g)</h4><span class="price">25.90 €</span></div><p>Grilled with a side</p></li>
+<li><div class="dish-line"><h4>Beef tenderloin (250 g)</h4><span class="price">27.60 €</span></div><p>Grilled with a side</p></li>
+<li><div class="dish-line"><h4>Bone-in rib steak (1 kg)</h4><span class="price">60.00 €</span></div><p>Grilled with a side</p></li>
+<li><div class="dish-line"><h4>Iberian pork secreto</h4><span class="price">21.00 €</span></div><p>With honey mustard sauce</p></li>
+<li><div class="dish-line"><h4>Florentine-style ribeye</h4><span class="price">25.00 €</span></div><p>Arugula, cherry tomatoes and Parmesan</p></li></ul></section>
+<section id="en-fish" class="category"><h3 tabindex="-1">Fish</h3><ul>
+<li><div class="dish-line"><h4>Cooked octopus leg</h4><span class="price">18.00 € · 215 g</span></div><p>With truffled potato purée</p></li>
+<li><div class="dish-line"><h4>Fried local bay squid</h4><span class="price">18.60 € · 300 g</span></div></li>
+<li><div class="dish-line"><h4>Cod</h4><span class="price">18.00 €</span></div><p>In seafood sauce</p></li>
+<li><div class="dish-line"><h4>Mediterranean sea bass</h4><span class="price">19.50 €</span></div></li>
+<li><div class="dish-line"><h4>Duck breast</h4><span class="price">24.50 €</span></div><p>With red berry sauce</p></li>
+<li><div class="dish-line"><h4>Salmon</h4><span class="price">19.00 €</span></div><p>In cava sauce</p></li>
+<li><div class="dish-line"><h4>Mediterranean sea bream (500 g)</h4><span class="price">25.00 €</span></div></li>
+</ul></section>
+<section id="en-kids" class="category"><h3 tabindex="-1">Kids’ menu</h3><ul>
+<li><div class="dish-line"><h4>Spaghetti Bolognese</h4><span class="price">9.00 €</span></div></li>
+<li><div class="dish-line"><h4>Spaghetti carbonara</h4><span class="price">9.00 €</span></div></li>
+<li><div class="dish-line"><h4>Fried eggs</h4><span class="price">8.50 €</span></div><p>With fries</p></li>
+<li><div class="dish-line"><h4>Breaded chicken</h4><span class="price">9.00 €</span></div><p>With fries</p></li>
+</ul></section>
+<section id="en-pizzas" class="category"><h3 tabindex="-1">Pizza</h3><p class="category-caption">Wood-fired pizzas</p><ul>
+<li><div class="dish-line"><h4>Margherita</h4><span class="price">9.90 €</span></div><p>Tomato sauce and mozzarella</p></li>
+<li><div class="dish-line"><h4>Four Cheese</h4><span class="price">14.50 €</span></div><p>Tomato sauce, Parmesan, Gorgonzola, mozzarella and cheddar</p></li>
+<li><div class="dish-line"><h4>4 Stagioni</h4><span class="price">14.90 €</span></div><p>Tomato sauce, mozzarella, black olives, ham, artichokes and mushrooms</p></li>
+<li><div class="dish-line"><h4>Prosciutto</h4><span class="price">11.90 €</span></div><p>Tomato sauce, mozzarella and cooked ham</p></li>
+<li><div class="dish-line"><h4>Hawaiian</h4><span class="price">14.50 €</span></div><p>Tomato sauce, mozzarella, cooked ham and pineapple</p></li>
+<li><div class="dish-line"><h4>Vegetarian</h4><span class="price">13.50 €</span></div><p>Tomato sauce, mozzarella, courgette, pepper, aubergine, onion and mushrooms</p></li>
+<li><div class="dish-line"><h4>Tonno e Cipolla</h4><span class="price">14.40 €</span></div><p>Tomato sauce, mozzarella, tuna and red onion</p></li>
+<li><div class="dish-line"><h4>Frutti di Mare</h4><span class="price">17.50 €</span></div><p>Tomato sauce, prawns, mussels, octopus, squid, clams, parsley, garlic and extra virgin olive oil</p></li>
+<li><div class="dish-line"><h4>Vitoria</h4><span class="price">16.60 €</span></div><p>Tomato sauce, mozzarella, cherry tomatoes, arugula, Serrano ham and buffalo cheese</p></li>
+<li><div class="dish-line"><h4>Puerta Nueva</h4><span class="price">19.00 €</span></div><p>Tomato sauce, mozzarella, bacon, duck and foie gras</p></li>
+<li><div class="dish-line"><h4>BBQ</h4><span class="price">15.50 €</span></div><p>Tomato sauce, mozzarella, minced meat, bacon and barbecue sauce</p></li>
+<li><div class="dish-line"><h4>Diavola</h4><span class="price">13.80 €</span></div><p>Tomato sauce, mozzarella and spicy salami</p></li>
+<li><div class="dish-line"><h4>Campagnola</h4><span class="price">14.00 €</span></div><p>Tomato sauce, mozzarella, sausage, pancetta, Gorgonzola, mushrooms and truffle</p></li>
+<li><div class="dish-line"><h4>Parmigiana</h4><span class="price">12.90 €</span></div><p>Tomato sauce, mozzarella, battered aubergine, cooked ham and Parmesan</p></li>
+<li><div class="dish-line"><h4>Carbonara</h4><span class="price">12.90 €</span></div><p>White sauce, mozzarella, egg, cream, pecorino and bacon</p></li>
+<li><div class="dish-line"><h4>Calabrese</h4><span class="price">14.50 €</span></div><p>Tomato sauce, mozzarella, onion, pepper, spicy salami and black olives</p></li>
+<li><div class="dish-line"><h4>Saltimbocca</h4><span class="price">13.90 €</span></div><p>Tomato sauce, mozzarella, cooked ham and Parma ham or bacon</p></li>
+<li><div class="dish-line"><h4>Puttanesca</h4><span class="price">13.90 €</span></div><p>Tomato sauce, mozzarella, anchovies, capers and black olives</p></li>
+<li><div class="dish-line"><h4>Pistachio</h4><span class="price">15.90 €</span></div><p>Mozzarella, pistachio pesto, pistachio mortadella, burrata and basil</p></li>
+</ul></section>
+<footer class="menu-footer">
+<p>Extra bread €1.50</p>
+<p>Prices include VAT.</p>
+<p>For allergen information, please ask for our allergen menu.</p>
+<div class="extra-menus">
+<a href="https://postres.puertanueva.net" target="_blank" rel="noopener">Desserts</a>
+<a href="https://vinos.puertanueva.net" target="_blank" rel="noopener">Wine</a>
+<a href="https://cervezas.puertanueva.net" target="_blank" rel="noopener">Beer</a>
+<a href="https://cafe.puertanueva.net" target="_blank" rel="noopener">Coffee</a>
+<a href="https://copas.puertanueva.net" target="_blank" rel="noopener">Spirits and mixed drinks</a>
+<a href="https://menu.diario.puertanueva.net" target="_blank" rel="noopener">Daily menu</a>
+</div><address>Avda. Puerta del Litoral Andaluz, n.º 1<br>04640 Pulpí (San Juan de los Terreros)</address></footer>
+</div>
+<div class="menu-language" data-menu="fr" lang="fr" hidden>
+<section id="fr-starters" class="category"><h3 tabindex="-1">Entrées</h3><ul>
+<li><div class="dish-line"><h4>Pita gyros</h4><span class="price">13,80 €</span></div></li>
+<li><div class="dish-line"><h4>Artichauts confits</h4><span class="price">16,80 €</span></div><p>Croustillant de porc ibérique, champignons, foie gras de canard et œuf fermier</p></li>
+<li><div class="dish-line"><h4>Pyramide d’aubergines en tempura</h4><span class="price">10,20 €</span></div><p>Houmous aux agrumes et sirop de canne</p></li>
+<li><div class="dish-line"><h4>Bao de cochinita pibil</h4><span class="price">12,90 € / 4 pièces</span></div><p>À l’oignon mariné</p></li>
+<li><div class="dish-line"><h4>Bao de crevettes pil-pil</h4><span class="price">12,90 € / 4 pièces</span></div><p>Jeunes pousses et mayonnaise au kimchi</p></li>
+<li><div class="dish-line"><h4>Croquettes au jambon ibérique</h4><span class="price">9,80 € / 4 pièces</span></div></li>
+<li><div class="dish-line"><h4>Croquettes à la queue de bœuf</h4><span class="price">9,80 € / 4 pièces</span></div></li>
+<li><div class="dish-line"><h4>Croquettes aux langoustines</h4><span class="price">9,80 € / 4 pièces</span></div></li>
+<li><div class="dish-line"><h4>Croquettes aux crevettes</h4><span class="price">9,80 € / 4 pièces</span></div></li>
+<li><div class="dish-line"><h4>Croquettes aux champignons</h4><span class="price">9,80 € / 4 pièces</span></div></li>
+<li><div class="dish-line"><h4>Crevettes pil-pil</h4><span class="price">19 €</span></div></li>
+<li><div class="dish-line"><h4>Grosses crevettes à la plancha</h4><span class="price">23,00 €</span></div></li>
+<li><div class="dish-line"><h4>Palourdes à l’ail</h4><span class="price">26,90 €</span></div></li>
+<li><div class="dish-line"><h4>Moules vapeur à la belge</h4><span class="price">18,60 €</span></div></li>
+<li><div class="dish-line"><h4>Assiette de jambon serrano</h4><span class="price">16,00 €</span></div></li>
+<li><div class="dish-line"><h4>Assiette de jambon serrano et fromage</h4><span class="price">21,00 €</span></div></li>
+<li><div class="dish-line"><h4>Salade de burrata</h4><span class="price">14,50 €</span></div><p>Sauce tomate, roquette, tomate séchée, câpres, glace à la vanille, burrata et crumble d’olives</p></li>
+<li><div class="dish-line"><h4>Salade de chèvre</h4><span class="price">15,60 €</span></div><p>Tomate, pomme, fruits à coque, bacon, oignon croustillant, crumble d’olives noires et sauce miel-moutarde</p></li>
+<li><div class="dish-line"><h4>Salade César</h4><span class="price">15,90 €</span></div><p>Mesclun, tortilla de blé, poulet pané, parmesan, oignon croustillant, croûtons, tomates séchées et sauce César</p></li>
+<li><div class="dish-line"><h4>Salade méditerranéenne</h4><span class="price">12,60 €</span></div><p>Mesclun, oignon, carotte, maïs, tomate, thon, œuf dur, asperges et olives noires</p></li>
+<li><div class="dish-line"><h4>Salade caprese exotique</h4><span class="price">14,50 €</span></div><p>Tomate, avocat, mozzarella de bufflonne, câpres, olives noires, pesto et huile balsamique</p></li>
+<li><div class="dish-line"><h4>Tataki de thon rouge Balfegó</h4><span class="price">18,90 €</span></div><p>Pastèque, gingembre, caramel de soja et Martini rouge</p></li>
+<li><div class="dish-line"><h4>Tartare de saumon</h4><span class="price">18,00 €</span></div><p>Oignon rose, mangue, sauce au Martini et caramel de soja</p></li>
+<li><div class="dish-line"><h4>Tartare de thon rouge Balfegó</h4><span class="price">18,00 €</span></div><p>Tomate en dés, thon mariné au soja et au gingembre, et guacamole</p></li>
+<li><div class="dish-line"><h4>Salade de poulpe et de crevettes</h4><span class="price">14,60 €</span></div></li>
+<li><div class="dish-line"><h4>Pétoncles de Galice grillés</h4><span class="price">14,90 €</span></div><p>Salpicón façon asiatique (6 pièces)</p></li>
+<li><div class="dish-line"><h4>Antipasto méditerranéen</h4><span class="price">28,00 €</span></div><p>Ricotta au pesto, burrata à l’huile de truffe, roquette, mortadelle à la pistache, jambon serrano, jambon cuit, salami piquant, pecorino et olives noires</p></li>
+</ul></section>
+<section id="fr-pasta" class="category"><h3 tabindex="-1">Pâtes</h3><ul>
+<li><div class="dish-line"><h4>Lasagnes gratinées</h4><span class="price">16,40 €</span></div><p>Au parmesan et au pecorino</p></li>
+<li><div class="dish-line"><h4>Fagottini à la poire</h4><span class="price">16,90 €</span></div><p>Pâtes fraîches farcies au gorgonzola et à la poire, sauce au fromage et au basilic</p></li>
+<li><div class="dish-line"><h4>Panzerotti à la ricotta et aux épinards</h4><span class="price">16,90 €</span></div><p>Pâtes fraîches farcies à la ricotta et aux épinards</p></li>
+<li><div class="dish-line"><h4>Panzerotti aux cèpes</h4><span class="price">16,90 €</span></div><p>Pâtes fraîches farcies aux champignons, sauce aux champignons</p></li>
+<li><div class="dish-line"><h4>Spaghettis carbonara</h4><span class="price">16,80 €</span></div></li>
+<li><div class="dish-line"><h4>Spaghettis à l’encre de seiche</h4><span class="price">17,20 €</span></div><p>Grosses crevettes, tomates semi-séchées et crème de fruits de mer</p></li>
+<li><div class="dish-line"><h4>Spaghettis bolognaise</h4><span class="price">15,60 €</span></div></li>
+</ul></section>
+<section id="fr-burgers" class="category"><h3 tabindex="-1">Burgers</h3><ul><li><div class="dish-line"><h4>Burger Puerta Nueva</h4><span class="price">15,90 €</span></div><p>Burger au bacon fumé, cheddar fondu, oignon croustillant, tomate Raf, jeunes pousses, sauce secrète et pommes de terre</p></li>
+<li><div class="dish-line"><h4>Burger Cabra Loca</h4><span class="price">15,90 €</span></div><p>Burger à la roquette, fromage de chèvre, oignon caramélisé, sauce miel-moutarde et frites</p></li>
+<li><div class="dish-line"><h4>Cheeseburger Deluxe</h4><span class="price">15,20 €</span></div><p>Burger avec laitue, oignon rouge, cornichon, mayonnaise, ketchup, cheddar fondu et frites</p></li>
+<li><div class="dish-line"><h4>Burger au poulet croustillant</h4><span class="price">15,20 €</span></div><p>Jeunes pousses, tomate, oignon rouge, œuf fermier, bacon croustillant, sauce ranch et cheddar</p></li></ul></section>
+<section id="fr-meat" class="category"><h3 tabindex="-1">Viandes</h3><ul><li><div class="dish-line"><h4>Pluma de porc ibérique (250 g)</h4><span class="price">17,50 €</span></div><p>Grillé, avec garniture</p></li>
+<li><div class="dish-line"><h4>Aiguillettes de porc grillées (250 g)</h4><span class="price">17,50 €</span></div><p>Grillé, avec garniture</p></li>
+<li><div class="dish-line"><h4>Côtelettes d’agneau (6 pièces)</h4><span class="price">23,00 €</span></div><p>Grillées, avec garniture</p></li>
+<li><div class="dish-line"><h4>Entrecôte (350 g)</h4><span class="price">25,90 €</span></div><p>Grillé, avec garniture</p></li>
+<li><div class="dish-line"><h4>Filet de bœuf (250 g)</h4><span class="price">27,60 €</span></div><p>Grillé, avec garniture</p></li>
+<li><div class="dish-line"><h4>Côte de bœuf (1 kg)</h4><span class="price">60,00 €</span></div><p>Grillé, avec garniture</p></li>
+<li><div class="dish-line"><h4>Secreto de porc ibérique</h4><span class="price">21,00 €</span></div><p>Sauce miel-moutarde</p></li>
+<li><div class="dish-line"><h4>Entrecôte à la florentine</h4><span class="price">25,00 €</span></div><p>Roquette, tomates cerises et parmesan</p></li></ul></section>
+<section id="fr-fish" class="category"><h3 tabindex="-1">Poissons</h3><ul>
+<li><div class="dish-line"><h4>Tentacule de poulpe</h4><span class="price">18,00 € · 215 g</span></div><p>Avec purée de pommes de terre truffée</p></li>
+<li><div class="dish-line"><h4>Calamar de la baie en friture</h4><span class="price">18,60 € · 300 g</span></div></li>
+<li><div class="dish-line"><h4>Cabillaud</h4><span class="price">18,00 €</span></div><p>À la sauce aux fruits de mer</p></li>
+<li><div class="dish-line"><h4>Bar à la méditerranéenne</h4><span class="price">19,50 €</span></div></li>
+<li><div class="dish-line"><h4>Magret de canard</h4><span class="price">24,50 €</span></div><p>Sauce aux fruits rouges</p></li>
+<li><div class="dish-line"><h4>Saumon</h4><span class="price">19,00 €</span></div><p>À la sauce au cava</p></li>
+<li><div class="dish-line"><h4>Dorade à la méditerranéenne (500 g)</h4><span class="price">25,00 €</span></div></li>
+</ul></section>
+<section id="fr-kids" class="category"><h3 tabindex="-1">Menu enfant</h3><ul>
+<li><div class="dish-line"><h4>Spaghettis bolognaise</h4><span class="price">9,00 €</span></div></li>
+<li><div class="dish-line"><h4>Spaghettis carbonara</h4><span class="price">9,00 €</span></div></li>
+<li><div class="dish-line"><h4>Œufs au plat</h4><span class="price">8,50 €</span></div><p>Et frites</p></li>
+<li><div class="dish-line"><h4>Poulet pané</h4><span class="price">9,00 €</span></div><p>Et frites</p></li>
+</ul></section>
+<section id="fr-pizzas" class="category"><h3 tabindex="-1">Pizzas</h3><p class="category-caption">Pizzas au feu de bois</p><ul>
+<li><div class="dish-line"><h4>Margherita</h4><span class="price">9,90 €</span></div><p>Sauce tomate et mozzarella</p></li>
+<li><div class="dish-line"><h4>Quatre fromages</h4><span class="price">14,50 €</span></div><p>Sauce tomate, parmesan, gorgonzola, mozzarella et cheddar</p></li>
+<li><div class="dish-line"><h4>4 Stagioni</h4><span class="price">14,90 €</span></div><p>Sauce tomate, mozzarella, olives noires, jambon, artichauts et champignons</p></li>
+<li><div class="dish-line"><h4>Prosciutto</h4><span class="price">11,90 €</span></div><p>Sauce tomate, mozzarella et jambon cuit</p></li>
+<li><div class="dish-line"><h4>Hawaïenne</h4><span class="price">14,50 €</span></div><p>Sauce tomate, mozzarella, jambon cuit et ananas</p></li>
+<li><div class="dish-line"><h4>Végétarienne</h4><span class="price">13,50 €</span></div><p>Sauce tomate, mozzarella, courgette, poivron, aubergine, oignon et champignons</p></li>
+<li><div class="dish-line"><h4>Tonno e Cipolla</h4><span class="price">14,40 €</span></div><p>Sauce tomate, mozzarella, thon et oignon rouge</p></li>
+<li><div class="dish-line"><h4>Frutti di Mare</h4><span class="price">17,50 €</span></div><p>Sauce tomate, crevettes, moules, poulpe, calamars, palourdes, persil, ail et huile d’olive vierge extra</p></li>
+<li><div class="dish-line"><h4>Vitoria</h4><span class="price">16,60 €</span></div><p>Sauce tomate, mozzarella, tomates cerises, roquette, jambon serrano et fromage de bufflonne</p></li>
+<li><div class="dish-line"><h4>Puerta Nueva</h4><span class="price">19,00 €</span></div><p>Sauce tomate, mozzarella, bacon, canard et foie gras</p></li>
+<li><div class="dish-line"><h4>BBQ</h4><span class="price">15,50 €</span></div><p>Sauce tomate, mozzarella, viande hachée, bacon et sauce barbecue</p></li>
+<li><div class="dish-line"><h4>Diavola</h4><span class="price">13,80 €</span></div><p>Sauce tomate, mozzarella et salami piquant</p></li>
+<li><div class="dish-line"><h4>Campagnola</h4><span class="price">14,00 €</span></div><p>Sauce tomate, mozzarella, saucisse, pancetta, gorgonzola, champignons et truffe</p></li>
+<li><div class="dish-line"><h4>Parmigiana</h4><span class="price">12,90 €</span></div><p>Sauce tomate, mozzarella, aubergine frite, jambon cuit et parmesan</p></li>
+<li><div class="dish-line"><h4>Carbonara</h4><span class="price">12,90 €</span></div><p>Sauce blanche, mozzarella, œuf, crème, pecorino et bacon</p></li>
+<li><div class="dish-line"><h4>Calabrese</h4><span class="price">14,50 €</span></div><p>Sauce tomate, mozzarella, oignon, poivron, salami piquant et olives noires</p></li>
+<li><div class="dish-line"><h4>Saltimbocca</h4><span class="price">13,90 €</span></div><p>Sauce tomate, mozzarella, jambon cuit et jambon de Parme ou bacon</p></li>
+<li><div class="dish-line"><h4>Puttanesca</h4><span class="price">13,90 €</span></div><p>Sauce tomate, mozzarella, anchois, câpres et olives noires</p></li>
+<li><div class="dish-line"><h4>Pistachio</h4><span class="price">15,90 €</span></div><p>Mozzarella, pesto de pistache, mortadelle à la pistache, burrata et basilic</p></li>
+</ul></section>
+<footer class="menu-footer">
+<p>Pain supplémentaire 1,50 €</p>
+<p>TVA incluse dans les prix.</p>
+<p>Pour les informations sur les allergènes, demandez notre carte des allergènes.</p>
+<div class="extra-menus">
+<a href="https://postres.puertanueva.net" target="_blank" rel="noopener">Desserts</a>
+<a href="https://vinos.puertanueva.net" target="_blank" rel="noopener">Vins</a>
+<a href="https://cervezas.puertanueva.net" target="_blank" rel="noopener">Bières</a>
+<a href="https://cafe.puertanueva.net" target="_blank" rel="noopener">Cafés</a>
+<a href="https://copas.puertanueva.net" target="_blank" rel="noopener">Spiritueux et boissons mélangées</a>
+<a href="https://menu.diario.puertanueva.net" target="_blank" rel="noopener">Menu du jour</a>
+</div><address>Avda. Puerta del Litoral Andaluz, n.º 1<br>04640 Pulpí (San Juan de los Terreros)</address></footer>
+</div>
+  </div>
+</dialog>
+<script>
+const menu = document.getElementById('menu');
+const openMenu = document.getElementById('open-menu');
+const labels = {
+  es: ['Ver carta', 'Carta', 'Cerrar', 'Idioma'],
+  en: ['View menu', 'Menu', 'Close', 'Language'],
+  fr: ['Voir la carte', 'Carte', 'Fermer', 'Langue']
+};
+const languagePicker = document.querySelector('.languages');
+const languageButtons = languagePicker.querySelectorAll('button');
+const menuLanguages = menu.querySelectorAll('.menu-language');
+const categoryNavs = menu.querySelectorAll('[data-category-nav]');
+
+for (const navigation of categoryNavs) {
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    event.preventDefault();
+    const category = document.getElementById(link.hash.slice(1));
+    const header = menu.querySelector('.menu-header');
+    const top = menu.scrollTop + category.getBoundingClientRect().top
+      - menu.getBoundingClientRect().top - header.offsetHeight - 10;
+    menu.scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    category.querySelector('h3').focus({preventScroll: true});
+  });
+}
+
+function selectLanguage(language) {
+  const [open, title, close, pickerLabel] = labels[language];
+  document.documentElement.lang = language;
+  openMenu.textContent = open;
+  document.getElementById('menu-title').textContent = title;
+  document.getElementById('close-menu').textContent = close;
+  languagePicker.setAttribute('aria-label', pickerLabel);
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+  }
+  for (const navigation of categoryNavs) {
+    navigation.hidden = navigation.dataset.categoryNav !== language;
+  }
+  for (const panel of menuLanguages) {
+    panel.hidden = panel.dataset.menu !== language;
+  }
+}
+
+for (const button of languageButtons) {
+  button.addEventListener('click', () => selectLanguage(button.dataset.lang));
+}
+openMenu.addEventListener('click', () => {
+  menu.showModal();
+  menu.scrollTop = 0;
+});
+</script>
+</body>
+</html>
