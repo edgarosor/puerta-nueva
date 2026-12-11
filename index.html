@@ -17,10 +17,9 @@ body{margin:0;background:#14100d;color:var(--cream);font-family:Georgia,serif}
 .corner:nth-child(2){top:-1px;right:-1px;border-width:1px 1px 0 0}
 .corner:nth-child(3){bottom:-1px;right:-1px;border-width:0 1px 1px 0}
 .corner:nth-child(4){bottom:-1px;left:-1px;border-width:0 0 1px 1px}
-.panel{text-align:center;width:min(100%,560px);position:relative;padding:28px 0 34px}
+.panel{text-align:center;width:min(100%,720px);position:relative;padding:28px 0 34px}
 .logo{position:relative;width:min(100%,500px,64svh);margin:0 auto}
 .logo img{display:block;width:100%;height:auto}
-.logo.has-transparent-logo .logo-glint{visibility:visible}
 .actions{margin-top:8px}
 button{color:var(--cream);border:1px solid #c7995d;background:#2d1f15;padding:15px 34px;min-height:54px;font:600 .88rem/1 system-ui;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 button:hover{background:#e4bd7d;color:#18110c}
@@ -70,27 +69,35 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
   pointer-events:none;
   z-index:-1;
 }
+
 .light-rays {
   position:absolute;
-  inset:-25% -35%;
-  background:conic-gradient(from 147deg at 52% 5%,transparent 0deg,#ffcc8330 7deg,transparent 11deg,#e9a95320 18deg,transparent 23deg);
-  filter:blur(16px);
-  opacity:0;
-  animation:rays 11s ease-in-out infinite;
+  inset:0;
+}
+.light-rays::before,.logo-glint::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  animation:gold-sweep 14s cubic-bezier(.45,.1,.55,.9) infinite;
+}
+.light-rays::before {
+  left:50%;
+  right:auto;
+  width:min(calc(100% - 40px),500px,64svh);
+  margin-left:calc(-1 * min(calc(50% - 20px),250px,32svh));
+  background:linear-gradient(112deg,transparent 9%,#a1652910 29%,#d89a4c44 46%,#ffc67764 51%,#e0a25226 60%,transparent 86%);
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 16%,transparent 76%);
+  filter:blur(19px);
 }
 .logo-glint {
   position:absolute;
   inset:0;
   pointer-events:none;
-  mask: none center / contain no-repeat;
-  -webkit-mask: none center / contain no-repeat;
-  mask-mode:alpha;
-  visibility:hidden;
-  mask-image:var(--transparent-logo, none);
-  -webkit-mask-image:var(--transparent-logo, none);
-  mix-blend-mode:screen;
-  background:linear-gradient(108deg,transparent 31%,#f6bb6030 44%,#fff0c2ae 50%,#dfac5833 56%,transparent 69%) 140% center / 230% 100% no-repeat;
-  animation:glint 11s ease-in-out infinite;
+  -webkit-mask:url("logo-puerta-nueva-transparente.png") center / contain no-repeat;
+  mask:url("logo-puerta-nueva-transparente.png") center / contain no-repeat;
+}
+.logo-glint::before {
+  background:linear-gradient(112deg,transparent 30%,#f8b74527 40%,#ffe4a3aa 48%,#fff5d5e0 52%,#f5bc6270 56%,transparent 69%);
 }
 .smoke {
   position:absolute;
@@ -120,15 +127,10 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
   opacity:0;
   animation:ember-rise var(--duration) linear var(--delay) infinite;
 }
-@keyframes rays {
-  0%,68%,100%{opacity:0}
-  18%,45%{opacity:.65}
-  0%,15%{transform:translateX(-22%)}
-  64%,100%{transform:translateX(19%)}
-}
-@keyframes glint {
-  0%,9%{background-position:140% center}
-  58%,100%{background-position:-40% center}
+@keyframes gold-sweep {
+  0%{transform:translateX(-104%);opacity:0}
+  18%,60%{opacity:1}
+  76%,100%{transform:translateX(104%);opacity:0}
 }
 @keyframes smoke-drift {
   from{transform:translate(-5%,12%) rotate(-12deg) scale(.9);opacity:.2}
@@ -143,6 +145,29 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
 @media (prefers-reduced-motion:reduce) {
   .light-rays,.logo-glint,.ember{display:none}
 }
+
+.highlights {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  max-width:650px;
+  padding:0;
+  margin:27px auto 0;
+  list-style:none;
+}
+.highlights li {
+  display:grid;
+  gap:5px;
+  align-content:center;
+  min-height:87px;
+  padding:12px 6px;
+  background:#262321de;
+  border:1px solid #9a764a91;
+  border-radius:4px;
+}
+.highlights strong{font:500 clamp(1.02rem,3.8vw,1.52rem)/1.15 Georgia,serif;color:#f5cd91}
+.highlights span{font:400 .85rem/1.3 system-ui;color:#f2e3ca}
+@media(max-width:360px){.highlights{gap:5px}.highlights span{font-size:.77rem}}
 </style>
 </head>
 <body>
@@ -161,7 +186,7 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
   </div>
   <div class="panel">
     <h1 class="logo">
-      <img src="logo-puerta-nueva.png" width="1254" height="1254" alt="Puerta Nueva Gastro Bar" fetchpriority="high">
+      <img src="logo-puerta-nueva-transparente.png" width="1254" height="1254" alt="Puerta Nueva Gastro Bar" fetchpriority="high">
       <span class="logo-glint" aria-hidden="true"></span>
     </h1>
     <div class="actions"><button id="open-menu" type="button" aria-haspopup="dialog">Ver carta</button>
@@ -171,6 +196,11 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
         <button type="button" lang="fr" data-lang="fr" aria-pressed="false">Français</button>
       </div>
     </div>
+    <ul class="highlights" aria-label="Sobre Puerta Nueva">
+      <li><strong>Más de 4 años</strong><span>En San Juan de los Terreros</span></li>
+      <li><strong>Más de 700</strong><span>Reseñas positivas</span></li>
+      <li><strong>Pizzas</strong><span>Al horno de leña</span></li>
+    </ul>
   </div>
 </main>
 <dialog id="menu" aria-labelledby="menu-title">
@@ -487,44 +517,18 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
   </div>
 </dialog>
 <script>
-const logoImage = document.querySelector('.logo img');
-
-function renderTransparentLogo() {
-  const canvas = document.createElement('canvas');
-  canvas.width = logoImage.naturalWidth;
-  canvas.height = logoImage.naturalHeight;
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  if (!context || !canvas.width) return;
-
-  context.drawImage(logoImage, 0, 0);
-  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-  const colors = pixels.data;
-  for (let i = 0; i < colors.length; i += 4) {
-    const brightness = Math.max(colors[i], colors[i + 1], colors[i + 2]);
-    const coverage = Math.min(1, Math.max(0, (brightness - 12) / 88));
-    colors[i + 3] *= coverage;
-  }
-  context.putImageData(pixels, 0, 0);
-
-  const imageUrl = canvas.toDataURL('image/png');
-  logoImage.src = imageUrl;
-  const logo = logoImage.parentElement;
-  logo.style.setProperty('--transparent-logo', 'url("' + imageUrl + '")');
-  logo.classList.add('has-transparent-logo');
-}
-
-if (logoImage.complete) {
-  renderTransparentLogo();
-} else {
-  logoImage.addEventListener('load', renderTransparentLogo, { once: true });
-}
-
 const menu = document.getElementById('menu');
 const openMenu = document.getElementById('open-menu');
 const labels = {
   es: ['Ver carta', 'Carta', 'Cerrar', 'Idioma'],
   en: ['View menu', 'Menu', 'Close', 'Language'],
   fr: ['Voir la carte', 'Carte', 'Fermer', 'Langue']
+};
+const highlights = document.querySelector('.highlights');
+const highlightText = {
+  es: ['Sobre Puerta Nueva', 'Más de 4 años', 'En San Juan de los Terreros', 'Más de 700', 'Reseñas positivas', 'Pizzas', 'Al horno de leña'],
+  en: ['About Puerta Nueva', 'Over 4 years', 'In San Juan de los Terreros', 'Over 700', 'Positive reviews', 'Pizzas', 'Wood-fired'],
+  fr: ['À propos de Puerta Nueva', 'Plus de 4 ans', 'À San Juan de los Terreros', 'Plus de 700', 'Avis positifs', 'Pizzas', 'Au feu de bois']
 };
 const languagePicker = document.querySelector('.languages');
 const languageButtons = languagePicker.querySelectorAll('button');
@@ -548,6 +552,11 @@ for (const navigation of categoryNavs) {
 function selectLanguage(language) {
   const [open, title, close, pickerLabel] = labels[language];
   document.documentElement.lang = language;
+  const [highlightLabel, ...texts] = highlightText[language];
+  highlights.setAttribute('aria-label', highlightLabel);
+  highlights.querySelectorAll('strong, span').forEach((item, index) => {
+    item.textContent = texts[index];
+  });
   openMenu.textContent = open;
   document.getElementById('menu-title').textContent = title;
   document.getElementById('close-menu').textContent = close;
