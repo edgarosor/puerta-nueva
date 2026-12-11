@@ -260,6 +260,51 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
 .category-nav.segmented[hidden] {display:none}
 .menu-choices.segmented {max-width:100%}
 .menu-choices.segmented > button {min-width:0;padding-inline:clamp(17px,5vw,36px)}
+
+/* Keep the language control on its own row. */
+.actions {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+@media (max-width:740px) {
+  .category-nav.segmented:not([hidden]) {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:1px;
+    width:100%;
+    margin-inline:0;
+    overflow:visible;
+    background:#9a764a85;
+  }
+  .category-nav.segmented > a {
+    grid-column:span 2;
+    justify-content:center;
+    padding:6px 3px;
+    border:0;
+    border-radius:0;
+    background:#35251a;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .category-nav.segmented > a:hover,
+  .category-nav.segmented > a[aria-current="location"] {
+    background:var(--gold);
+    color:#18110c;
+  }
+  .category-nav.segmented > a:first-child {border-start-start-radius:7px}
+  .category-nav.segmented > a:nth-child(3),
+  .category-nav.segmented > a:nth-last-child(2) {border-start-end-radius:7px}
+  .category-nav.segmented > a:nth-child(3):not(:last-child) {border-start-end-radius:0}
+  .category-nav.segmented > a:last-child {border-end-end-radius:7px}
+  .category-nav.segmented > a:nth-child(3):last-child {border-start-end-radius:7px}
+  .category-nav.segmented > a:focus-visible {outline-offset:-3px}
+  .category-nav.segmented > a:nth-child(7),
+  .category-nav.segmented > a:nth-child(8) {grid-column:span 3}
+  .category-nav.segmented > a:nth-child(7),
+  .category-nav.segmented > a:first-child:nth-last-child(3) {border-end-start-radius:7px}
+}
 </style>
 </head>
 <body>
