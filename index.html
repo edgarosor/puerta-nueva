@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14100d">
+<meta name="theme-color" content="#0d0e0e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Puerta Nueva">
 <meta name="description" content="La carta del bar Puerta Nueva.">
 <title>Puerta Nueva · Bar</title>
 <style>
@@ -167,7 +172,7 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
 
 .highlights {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
   max-width:650px;
   padding:0;
@@ -204,8 +209,9 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
   20%,70%{opacity:1}
   100%{transform:translateX(104%);opacity:0}
 }
-body.is-welcoming .actions{visibility:hidden}
-body.welcome-finished .actions{animation:welcome-in .55s ease both}
+body.is-welcoming{background:#0d0e0e;overflow:hidden}
+body.is-welcoming .scene{visibility:hidden}
+body.welcome-finished .panel{animation:welcome-in .55s ease both}
 .welcome-message{animation:welcome-in .55s ease both}
 .welcome-message p{animation:welcome-in .8s .65s ease both;margin:0;font-size:clamp(1.6rem,6vw,2.9rem);color:#fff3dd}
 @keyframes welcome-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
@@ -349,7 +355,6 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
     <ul class="highlights" aria-label="Sobre Puerta Nueva">
       <li><strong>Más de 4 años</strong><span>En San Juan de los Terreros</span></li>
       <li><strong>Más de 700</strong><span>Reseñas positivas</span></li>
-      <li><strong>Pizzas</strong><span>Al horno de leña</span></li>
     </ul>
   </div>
 </main>
@@ -719,9 +724,9 @@ const labels = {
 };
 const highlights = document.querySelector('.highlights');
 const highlightText = {
-  es: ['Sobre Puerta Nueva', 'Más de 4 años', 'En San Juan de los Terreros', 'Más de 700', 'Reseñas positivas', 'Pizzas', 'Al horno de leña'],
-  en: ['About Puerta Nueva', 'Over 4 years', 'In San Juan de los Terreros', 'Over 700', 'Positive reviews', 'Pizzas', 'Wood-fired'],
-  fr: ['À propos de Puerta Nueva', 'Plus de 4 ans', 'À San Juan de los Terreros', 'Plus de 700', 'Avis positifs', 'Pizzas', 'Au feu de bois']
+  es: ['Sobre Puerta Nueva', 'Más de 4 años', 'En San Juan de los Terreros', 'Más de 700', 'Reseñas positivas'],
+  en: ['About Puerta Nueva', 'Over 4 years', 'In San Juan de los Terreros', 'Over 700', 'Positive reviews'],
+  fr: ['À propos de Puerta Nueva', 'Plus de 4 ans', 'À San Juan de los Terreros', 'Plus de 700', 'Avis positifs']
 };
 const languagePicker = document.querySelector('.languages');
 const languageButtons = languagePicker.querySelectorAll('button');
