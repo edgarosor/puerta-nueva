@@ -228,6 +228,38 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
 @keyframes menu-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
 @keyframes section-light{0%{text-shadow:0 0 15px #e4bd7dba}100%{text-shadow:none}}
 @media(max-width:370px){.menu-heading{gap:6px}.menu-controls{gap:5px}.menu-header button{padding-inline:7px}.languages button{padding-inline:6px}}
+
+/* Segmented controls */
+.segmented {
+  display:inline-flex;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:0;
+  padding:0;
+  border:1px solid #9a764a;
+  border-radius:8px;
+  background:#211913;
+}
+.segmented > button,.segmented > a {
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--cream);
+}
+.segmented > :first-child {border-start-start-radius:7px;border-end-start-radius:7px}
+.segmented > :last-child {border-start-end-radius:7px;border-end-end-radius:7px}
+.segmented > :not(:first-child) {border-inline-start:1px solid #9a764a85}
+.segmented > button:hover,.segmented > a:hover,
+.segmented > [aria-pressed="true"],.segmented > [aria-current="location"] {
+  background:var(--gold);
+  color:#18110c;
+}
+.segmented > :focus-visible {outline:2px solid #fff0d6;outline-offset:-3px}
+.category-nav.segmented {display:flex;margin:10px 0 0;max-width:100%;width:max-content}
+.category-nav.segmented[hidden] {display:none}
+.menu-choices.segmented {max-width:100%}
+.menu-choices.segmented > button {min-width:0;padding-inline:clamp(17px,5vw,36px)}
 </style>
 </head>
 <body>
@@ -259,11 +291,11 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
       <span class="logo-glint" aria-hidden="true"></span>
     </h1>
     <div class="actions">
-      <div class="menu-choices" role="group" aria-label="Ver carta">
+      <div class="menu-choices segmented" role="group" aria-label="Ver carta">
         <button type="button" data-open-menu="food" aria-haspopup="dialog">Comida</button>
         <button type="button" data-open-menu="drink" aria-haspopup="dialog">Bebida</button>
       </div>
-      <div class="languages" role="group" aria-label="Idioma">
+      <div class="languages segmented" role="group" aria-label="Idioma">
         <button type="button" lang="es" data-lang="es" aria-pressed="true"><span class="flag" aria-hidden="true">🇪🇸</span>Español</button>
         <button type="button" lang="en" data-lang="en" aria-pressed="false"><span class="flag" aria-hidden="true">🇬🇧</span>English</button>
         <button type="button" lang="fr" data-lang="fr" aria-pressed="false"><span class="flag" aria-hidden="true">🇫🇷</span>Français</button>
@@ -285,9 +317,9 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
       <form method="dialog"><button id="close-menu" autofocus>Cerrar</button></form>
     </div>
     </div>
-    <nav class="category-nav" data-category-nav="es" aria-label="Categorías de la carta"><a href="#es-starters" data-menu-kind="food">Entrantes</a><a href="#es-pasta" data-menu-kind="food">Pasta</a><a href="#es-burgers" data-menu-kind="food">Hamburguesas</a><a href="#es-meat" data-menu-kind="food">Carnes</a><a href="#es-fish" data-menu-kind="food">Pescados</a><a href="#es-kids" data-menu-kind="food">Infantil</a><a href="#es-pizzas" data-menu-kind="food">Pizzas</a><a href="#es-postres" data-menu-kind="food">Postres</a><a href="#es-cervezas" data-menu-kind="drink" hidden>Cervezas</a><a href="#es-copas" data-menu-kind="drink" hidden>Copas</a><a href="#es-cafe" data-menu-kind="drink" hidden>Cafetería</a></nav>
-    <nav class="category-nav" data-category-nav="en" aria-label="Menu categories" hidden><a href="#en-starters" data-menu-kind="food">Starters</a><a href="#en-pasta" data-menu-kind="food">Pasta</a><a href="#en-burgers" data-menu-kind="food">Burgers</a><a href="#en-meat" data-menu-kind="food">Meat</a><a href="#en-fish" data-menu-kind="food">Fish</a><a href="#en-kids" data-menu-kind="food">Kids</a><a href="#en-pizzas" data-menu-kind="food">Pizza</a><a href="#en-postres" data-menu-kind="food">Desserts</a><a href="#en-cervezas" data-menu-kind="drink" hidden>Beer</a><a href="#en-copas" data-menu-kind="drink" hidden>Spirits and cocktails</a><a href="#en-cafe" data-menu-kind="drink" hidden>Coffee and tea</a></nav>
-    <nav class="category-nav" data-category-nav="fr" aria-label="Catégories de la carte" hidden><a href="#fr-starters" data-menu-kind="food">Entrées</a><a href="#fr-pasta" data-menu-kind="food">Pâtes</a><a href="#fr-burgers" data-menu-kind="food">Burgers</a><a href="#fr-meat" data-menu-kind="food">Viandes</a><a href="#fr-fish" data-menu-kind="food">Poissons</a><a href="#fr-kids" data-menu-kind="food">Enfants</a><a href="#fr-pizzas" data-menu-kind="food">Pizzas</a><a href="#fr-postres" data-menu-kind="food">Desserts</a><a href="#fr-cervezas" data-menu-kind="drink" hidden>Bières</a><a href="#fr-copas" data-menu-kind="drink" hidden>Spiritueux et cocktails</a><a href="#fr-cafe" data-menu-kind="drink" hidden>Cafés et thés</a></nav>
+    <nav class="category-nav segmented" data-category-nav="es" aria-label="Categorías de la carta"><a href="#es-starters" data-menu-kind="food">Entrantes</a><a href="#es-pasta" data-menu-kind="food">Pasta</a><a href="#es-burgers" data-menu-kind="food">Hamburguesas</a><a href="#es-meat" data-menu-kind="food">Carnes</a><a href="#es-fish" data-menu-kind="food">Pescados</a><a href="#es-kids" data-menu-kind="food">Infantil</a><a href="#es-pizzas" data-menu-kind="food">Pizzas</a><a href="#es-postres" data-menu-kind="food">Postres</a><a href="#es-cervezas" data-menu-kind="drink" hidden>Cervezas</a><a href="#es-copas" data-menu-kind="drink" hidden>Copas</a><a href="#es-cafe" data-menu-kind="drink" hidden>Cafetería</a></nav>
+    <nav class="category-nav segmented" data-category-nav="en" aria-label="Menu categories" hidden><a href="#en-starters" data-menu-kind="food">Starters</a><a href="#en-pasta" data-menu-kind="food">Pasta</a><a href="#en-burgers" data-menu-kind="food">Burgers</a><a href="#en-meat" data-menu-kind="food">Meat</a><a href="#en-fish" data-menu-kind="food">Fish</a><a href="#en-kids" data-menu-kind="food">Kids</a><a href="#en-pizzas" data-menu-kind="food">Pizza</a><a href="#en-postres" data-menu-kind="food">Desserts</a><a href="#en-cervezas" data-menu-kind="drink" hidden>Beer</a><a href="#en-copas" data-menu-kind="drink" hidden>Spirits and cocktails</a><a href="#en-cafe" data-menu-kind="drink" hidden>Coffee and tea</a></nav>
+    <nav class="category-nav segmented" data-category-nav="fr" aria-label="Catégories de la carte" hidden><a href="#fr-starters" data-menu-kind="food">Entrées</a><a href="#fr-pasta" data-menu-kind="food">Pâtes</a><a href="#fr-burgers" data-menu-kind="food">Burgers</a><a href="#fr-meat" data-menu-kind="food">Viandes</a><a href="#fr-fish" data-menu-kind="food">Poissons</a><a href="#fr-kids" data-menu-kind="food">Enfants</a><a href="#fr-pizzas" data-menu-kind="food">Pizzas</a><a href="#fr-postres" data-menu-kind="food">Desserts</a><a href="#fr-cervezas" data-menu-kind="drink" hidden>Bières</a><a href="#fr-copas" data-menu-kind="drink" hidden>Spiritueux et cocktails</a><a href="#fr-cafe" data-menu-kind="drink" hidden>Cafés et thés</a></nav>
   </header>
   <div class="menu-content">
 <div class="menu-language" data-menu="es" lang="es">
@@ -656,6 +688,8 @@ for (const navigation of categoryNavs) {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     event.preventDefault();
+    navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
     const category = document.getElementById(link.hash.slice(1));
     const header = menu.querySelector('.menu-header');
     const top = menu.scrollTop + category.getBoundingClientRect().top
@@ -701,7 +735,11 @@ function setMenuKind(kind) {
   for (const item of menuKinds) {
     item.hidden = item.dataset.menuKind !== kind;
   }
-  for (const navigation of categoryNavs) navigation.scrollLeft = 0;
+  for (const navigation of categoryNavs) {
+    navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    navigation.querySelector('a:not([hidden])')?.setAttribute('aria-current', 'location');
+    navigation.scrollLeft = 0;
+  }
   menu.scrollTop = 0;
 }
 
