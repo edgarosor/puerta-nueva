@@ -194,6 +194,9 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
 
 .welcome{display:none;position:fixed;inset:0;z-index:5;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#2c221b,#0d0e0e 72%);pointer-events:auto}
 .welcome.is-playing{display:grid;animation:welcome-out 3s ease both}
+@media (prefers-reduced-motion:reduce) {
+  .welcome.is-playing{display:grid;opacity:1}
+}
 .welcome-logo{width:min(78vw,41svh,360px)}
 .welcome-logo .logo-glint::before,.welcome-logo .logo-glint::after{animation:welcome-sweep 2.7s .08s ease-in-out both}
 @keyframes welcome-sweep {
@@ -588,7 +591,7 @@ let currentKind = 'food';
 let menuAnimation;
 
 const welcome = document.getElementById('welcome');
-if (!reducedMotion.matches) {
+{
   const scene = document.querySelector('.scene');
   scene.inert = true;
   document.body.classList.add('is-welcoming');
@@ -602,7 +605,7 @@ if (!reducedMotion.matches) {
   welcome.addEventListener('animationend', event => {
     if (event.animationName === 'welcome-out') finishWelcome();
   });
-  const welcomeFallback = window.setTimeout(finishWelcome, 3150);
+  const welcomeFallback = window.setTimeout(finishWelcome, reducedMotion.matches ? 2400 : 3150);
 }
 
 let audioContext;
