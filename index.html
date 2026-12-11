@@ -594,6 +594,7 @@ const welcome = document.getElementById('welcome');
 {
   const scene = document.querySelector('.scene');
   scene.inert = true;
+  welcome.classList.add('is-playing');
   document.body.classList.add('is-welcoming');
   const finishWelcome = () => {
     clearTimeout(welcomeFallback);
