@@ -192,11 +192,19 @@ dialog{padding:0;width:min(calc(100% - 24px),740px);max-width:none;max-height:90
 .beer-sizes{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:8px;color:#d4bea3;font:400 .86rem/1.5 system-ui}
 .beer-sizes strong{color:#f2cc92;font-weight:600;white-space:nowrap;margin-left:3px}
 
-.welcome{display:none;position:fixed;inset:0;z-index:5;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#2c221b,#0d0e0e 72%);pointer-events:none}
-.welcome.is-playing{display:grid;animation:welcome-out 1.75s ease both}
+.welcome{display:none;position:fixed;inset:0;z-index:5;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#2c221b,#0d0e0e 72%);pointer-events:auto}
+.welcome.is-playing{display:grid;animation:welcome-out 3s ease both}
+.welcome-logo{width:min(78vw,41svh,360px)}
+.welcome-logo .logo-glint::before,.welcome-logo .logo-glint::after{animation:welcome-sweep 2.7s .08s ease-in-out both}
+@keyframes welcome-sweep {
+  0%{transform:translateX(-104%);opacity:0}
+  20%,70%{opacity:1}
+  100%{transform:translateX(104%);opacity:0}
+}
+body.is-welcoming .actions{visibility:hidden}
+body.welcome-finished .actions{animation:welcome-in .55s ease both}
 .welcome-message{animation:welcome-in .55s ease both}
-.welcome-message span{color:var(--gold);font:500 1rem/1.3 system-ui;letter-spacing:.23em;text-transform:uppercase}
-.welcome-message p{margin:14px 0 0;font-size:clamp(1.6rem,6vw,2.9rem);color:#fff3dd}
+.welcome-message p{animation:welcome-in .8s .65s ease both;margin:0;font-size:clamp(1.6rem,6vw,2.9rem);color:#fff3dd}
 @keyframes welcome-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes welcome-out{0%,70%{opacity:1}100%{opacity:0}}
 .menu-choices,.menu-controls{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -222,7 +230,10 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
 <body>
 <div class="welcome" id="welcome" aria-hidden="true">
   <div class="welcome-message">
-    <span>Puerta Nueva</span>
+    <div class="logo welcome-logo">
+      <img src="logo-puerta-nueva-transparente.png" width="1254" height="1254" alt="">
+      <span class="logo-glint"></span>
+    </div>
     <p>Prepárate para una experiencia única</p>
   </div>
 </div>
@@ -271,9 +282,9 @@ dialog.is-switching .menu-content,dialog.is-switching .category-nav:not([hidden]
       <form method="dialog"><button id="close-menu" autofocus>Cerrar</button></form>
     </div>
     </div>
-    <nav class="category-nav" data-category-nav="es" aria-label="Categorías de la carta"><a href="#es-starters">Entrantes</a><a href="#es-pasta">Pasta</a><a href="#es-burgers">Hamburguesas</a><a href="#es-meat">Carnes</a><a href="#es-fish">Pescados</a><a href="#es-kids">Infantil</a><a href="#es-pizzas">Pizzas</a><a href="#es-postres">Postres</a><a href="#es-cervezas">Cervezas</a><a href="#es-copas">Copas</a><a href="#es-cafe">Cafetería</a></nav>
-    <nav class="category-nav" data-category-nav="en" aria-label="Menu categories" hidden><a href="#en-starters">Starters</a><a href="#en-pasta">Pasta</a><a href="#en-burgers">Burgers</a><a href="#en-meat">Meat</a><a href="#en-fish">Fish</a><a href="#en-kids">Kids</a><a href="#en-pizzas">Pizza</a><a href="#en-postres">Desserts</a><a href="#en-cervezas">Beer</a><a href="#en-copas">Spirits and cocktails</a><a href="#en-cafe">Coffee and tea</a></nav>
-    <nav class="category-nav" data-category-nav="fr" aria-label="Catégories de la carte" hidden><a href="#fr-starters">Entrées</a><a href="#fr-pasta">Pâtes</a><a href="#fr-burgers">Burgers</a><a href="#fr-meat">Viandes</a><a href="#fr-fish">Poissons</a><a href="#fr-kids">Enfants</a><a href="#fr-pizzas">Pizzas</a><a href="#fr-postres">Desserts</a><a href="#fr-cervezas">Bières</a><a href="#fr-copas">Spiritueux et cocktails</a><a href="#fr-cafe">Cafés et thés</a></nav>
+    <nav class="category-nav" data-category-nav="es" aria-label="Categorías de la carta"><a href="#es-starters" data-menu-kind="food">Entrantes</a><a href="#es-pasta" data-menu-kind="food">Pasta</a><a href="#es-burgers" data-menu-kind="food">Hamburguesas</a><a href="#es-meat" data-menu-kind="food">Carnes</a><a href="#es-fish" data-menu-kind="food">Pescados</a><a href="#es-kids" data-menu-kind="food">Infantil</a><a href="#es-pizzas" data-menu-kind="food">Pizzas</a><a href="#es-postres" data-menu-kind="food">Postres</a><a href="#es-cervezas" data-menu-kind="drink" hidden>Cervezas</a><a href="#es-copas" data-menu-kind="drink" hidden>Copas</a><a href="#es-cafe" data-menu-kind="drink" hidden>Cafetería</a></nav>
+    <nav class="category-nav" data-category-nav="en" aria-label="Menu categories" hidden><a href="#en-starters" data-menu-kind="food">Starters</a><a href="#en-pasta" data-menu-kind="food">Pasta</a><a href="#en-burgers" data-menu-kind="food">Burgers</a><a href="#en-meat" data-menu-kind="food">Meat</a><a href="#en-fish" data-menu-kind="food">Fish</a><a href="#en-kids" data-menu-kind="food">Kids</a><a href="#en-pizzas" data-menu-kind="food">Pizza</a><a href="#en-postres" data-menu-kind="food">Desserts</a><a href="#en-cervezas" data-menu-kind="drink" hidden>Beer</a><a href="#en-copas" data-menu-kind="drink" hidden>Spirits and cocktails</a><a href="#en-cafe" data-menu-kind="drink" hidden>Coffee and tea</a></nav>
+    <nav class="category-nav" data-category-nav="fr" aria-label="Catégories de la carte" hidden><a href="#fr-starters" data-menu-kind="food">Entrées</a><a href="#fr-pasta" data-menu-kind="food">Pâtes</a><a href="#fr-burgers" data-menu-kind="food">Burgers</a><a href="#fr-meat" data-menu-kind="food">Viandes</a><a href="#fr-fish" data-menu-kind="food">Poissons</a><a href="#fr-kids" data-menu-kind="food">Enfants</a><a href="#fr-pizzas" data-menu-kind="food">Pizzas</a><a href="#fr-postres" data-menu-kind="food">Desserts</a><a href="#fr-cervezas" data-menu-kind="drink" hidden>Bières</a><a href="#fr-copas" data-menu-kind="drink" hidden>Spiritueux et cocktails</a><a href="#fr-cafe" data-menu-kind="drink" hidden>Cafés et thés</a></nav>
   </header>
   <div class="menu-content">
 <div class="menu-language" data-menu="es" lang="es">
@@ -578,8 +589,20 @@ let menuAnimation;
 
 const welcome = document.getElementById('welcome');
 if (!reducedMotion.matches) {
-  welcome.classList.add('is-playing');
-  window.setTimeout(() => welcome.remove(), 1750);
+  const scene = document.querySelector('.scene');
+  scene.inert = true;
+  document.body.classList.add('is-welcoming');
+  const finishWelcome = () => {
+    clearTimeout(welcomeFallback);
+    welcome.remove();
+    scene.inert = false;
+    document.body.classList.remove('is-welcoming');
+    document.body.classList.add('welcome-finished');
+  };
+  welcome.addEventListener('animationend', event => {
+    if (event.animationName === 'welcome-out') finishWelcome();
+  });
+  const welcomeFallback = window.setTimeout(finishWelcome, 3150);
 }
 
 let audioContext;
